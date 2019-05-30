@@ -1,6 +1,6 @@
 # Using Tridactyl with a Cyrillic keyboard layout
 
-The following makes the left column of key presses appear to Tridactyl as if they were the right column of keys. Credit goes to @dydascal.
+The following makes the left column of key presses appear to Tridactyl as if they were the right column of keys. Credit goes to @dydascal. Add it to your tridactylrc if you have the native messenger installed.
 
 ```
 keymap , ?
