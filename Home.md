@@ -1,0 +1,11 @@
+Welcome to the Tridactyl wiki.
+
+Please feel free to add any hints and tips you have for Tridactyl to these pages.
+
+Here's a few of my favourites to get us started:
+
+- Have `ZZ` correctly restore multiple windows (with the requisite about:preferences setting set) on Linux with the native messenger installed: `bind ZZ killall firefox`
+
+- Hint toggle hint mode for HackerNews on `;c`: `bind ;c hint -c [class*="expand"],[class="togg"]`
+
+- Detach tabs for multitasking: `bind gd tabdetach` and `bind gD composite tabduplicate; tabdetach`.
