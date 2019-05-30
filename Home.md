@@ -9,3 +9,5 @@ Here's a few of my favourites to get us started:
 - Hint toggle hint mode for HackerNews on `;c`: `bind ;c hint -c [class*="expand"],[class="togg"]`
 
 - Detach tabs for multitasking: `bind gd tabdetach` and `bind gD composite tabduplicate; tabdetach`.
+
+- `g?` lets you see the world in a totally new yvtug.
