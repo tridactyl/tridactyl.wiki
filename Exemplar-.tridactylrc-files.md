@@ -1,0 +1,37 @@
+# Installation
+
+- Install the native messenger (follow `:nativeinstall`'s instructions in Tridactyl)
+
+- Put your RC file in ~/.tridactylrc or ~/.config/tridactyl/tridactylrc (with underscores instead of full-stops supported for ease of use on Windows). Also respects `XDG_CONFIG_DIR` if you care about that sort of thing.
+
+- Run `:source` in Tridactyl or `:restart`.
+
+## bovine3dom's
+
+- Fairly simple; the idea was mostly to show off some of Tridactyl's capabilities and work on both Windows + Linux
+
+https://github.com/tridactyl/tridactyl/blob/master/.tridactylrc
+
+
+## burntsushi's
+
+- Another tame RC file
+
+- Shown here as an example of Tridactyl in the wild
+
+https://gist.github.com/BurntSushi/393546a65db38d57cedcfd72c6d89bf3
+
+## glacambre's
+
+- Does some pretty cool stuff (e.g. a hint mode which `git clone`s into his project directory)
+
+- Changes Tridactyl's binds quite a lot.
+
+https://github.com/glacambre/.dotfiles/blob/master/default/.config/tridactyl/tridactylrc
+
+## noctuid's
+
+- Contains a list of issues noctuid has with Tridactyl, many of which have been fixed
+
+https://github.com/noctuid/dotfiles/blob/master/browsing/.config/tridactyl/.tridactylrc
+
