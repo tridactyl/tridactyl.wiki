@@ -6,7 +6,6 @@ The following makes the left column of key presses appear to Tridactyl as if the
 keymap , ?
 keymap . /
 keymap / |
-keymap \
 keymap а f
 keymap А F
 keymap б ,
