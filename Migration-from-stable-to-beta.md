@@ -1,6 +1,6 @@
 Tridactyl beta and stable editions have separate storage. To keep your config between the two requires some manual intervention (instructions courtesy of GlassGruber). Similar instructions can be followed for copying configuration between Tridactyl installations without the use of the native messenger or Firefox Sync.
 
-1. Run in Tridactyl command line the `viewconfig` command
+1. Run in Tridactyl command line the `viewconfig --user` command
 2. This should open a new tab with the JSON file with all your configs inside the Firefox convenient builtin JSON viewer. In the viewer press the `Save` or `Copy` button and store the JSON config content somewhere
 3. Uninstall Tridactyl stable
 4. Install Tridactyl beta
