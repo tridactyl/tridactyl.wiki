@@ -5,7 +5,7 @@ Tridactyl beta and stable editions have separate storage. To keep your config be
 3. Uninstall Tridactyl stable
 4. Install Tridactyl beta
 5. Open the newtab page
-6. Open the console with `<CS-I>`
+6. Open the Firefox Web Console with `<CS-I>` (`<cmd-opt-i>` on macOS)
 7. Run the following command in the console and paste the JSON string text that you saved earlier in the popup box field that will be displayed:
 
         let myConfig = JSON.parse(prompt('Paste the JSON string in the field below')); Object.keys(myConfig).forEach(key => tri.config.set(key, myConfig[key])); alert('Tridactyl settings saved!')
