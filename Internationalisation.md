@@ -82,6 +82,40 @@ set keytranslatemodes.hintmaps true
 # Using Tridactyl with a bépo keyboard layout / Utiliser Tridactyl avec une disposition de clavier bépo
 
 ```
+keymap b a
+keymap é z
+keymap p e
+keymap o r
+keymap è t
+keymap ^ y
+keymap v u
+keymap d i
+keymap l o
+keymap j p
+keymap a q
+keymap u s
+keymap i d
+keymap e f
+keymap c h
+keymap t j
+keymap , g
+keymap s k
+keymap r l
+keymap n m
+keymap ç %
+keymap à w
+keymap y x
+keymap x c
+keymap . v 
+keymap k b
+keymap ' n
+keymap q ,
+keymap g ;
+keymap h :
+keymap f !
+```
+# Using Tridactyl with an Arabic keyboard layout / استخدام Tridactyl بكيبورد عربية
+```
 keymap ش a
 keymap ِ A
 keymap ئ z
