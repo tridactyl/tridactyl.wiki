@@ -139,5 +139,5 @@ keymap آ N
 keymap و ,
 keymap ك ;
 keymap ! !
-
+keymap / /
 ```
