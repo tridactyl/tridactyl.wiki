@@ -114,3 +114,61 @@ keymap g ;
 keymap h :
 keymap f !
 ```
+# Using Tridactyl with an Arabic keyboard layout / استخدام Tridactyl بكيبورد عربية```
+```
+
+keymap ش a
+keymap ش A
+keymap ئ z
+keymap ئ Z
+keymap ث e
+keymap ث E
+keymap ق r
+keymap ق R
+keymap ف t
+keymap ف T
+keymap غ y
+keymap غ Y
+keymap ع u
+keymap ع U
+keymap ه i
+keymap ه I
+keymap خ o
+keymap خ O
+keymap ح p
+keymap ح P
+keymap ض q
+keymap ض Q
+keymap س s
+keymap س S
+keymap ي d
+keymap ي D
+keymap ب f
+keymap ب F
+keymap ا h
+keymap ا H
+keymap ت j
+keymap ت J
+keymap ل g
+keymap ل G
+keymap ن k
+keymap ن K
+keymap م l
+keymap م L
+keymap ة m
+keymap ة M
+keymap % %
+keymap % %
+keymap ص w
+keymap ص W
+keymap ء x
+keymap ؤ c
+keymap ر v 
+keymap لا b
+keymap ى n
+keymap و ,
+keymap ؛ ;
+keymap : :
+keymap ! !
+
+```
