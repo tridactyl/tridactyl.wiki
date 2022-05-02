@@ -25,7 +25,7 @@ therefore, if user, while watching a vid, enters:
  ```
 :timestamp2notes 12 30 foo bar qux with double extra asyncronous foo bar qux!
  ```
-command will save the current url with the `#t=__m__s` youtube timestamp with the "foo bar (...) qux!" string to a .txt file named with same video title.
+command will save (=append) the current url with the `#t=__m__s` youtube timestamp with the "foo bar (...) qux!" string to a .txt file named with same video title.
 
  ```
 https://www.youtube.com/watch?v=kRkp-uJTK7s#t=12m30s . . . . . : foo bar qux with double extra asyncronous foo bar qux!
@@ -40,4 +40,5 @@ Of course, binding same cmd to some combination streamlines for a better interfa
 bindurl www.youtube.com --mode=ignore          y'    fillcmdline timestamp2notes 
 bindurl www.youtube.com                        y'    fillcmdline timestamp2notes 
 ```
+![example result](https://user-images.githubusercontent.com/7454005/166264500-dcc80ac5-32a1-428c-b294-d148be341f64.png)
 
