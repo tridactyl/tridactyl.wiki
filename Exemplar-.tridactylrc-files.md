@@ -6,6 +6,8 @@
 
 - Run `:source` in Tridactyl or `:restart` (NB: `:restart` has a small chance of losing your tabs, back up your session if you care about it).
 
+In case you're running an alternative architecture other than x86_64 you should [build](https://github.com/tridactyl/tridactyl#building-and-installing) the binary yourself instead of using the one supplied by the installer.
+
 ## bovine3dom's
 
 - Fairly simple; the idea was mostly to show off some of Tridactyl's capabilities and work on both Windows + Linux
