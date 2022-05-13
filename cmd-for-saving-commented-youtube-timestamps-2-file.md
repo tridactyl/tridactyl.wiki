@@ -25,7 +25,7 @@ therefore, if user, while watching a vid, enters:
  ```
 :timestamp2notes 12 30 foo bar qux with double extra asyncronous foo bar qux!
  ```
-command will save (=append) the current url with the `#t=__m__s` youtube timestamp with the "foo bar (...) qux!" string to a .txt file named with same video title.
+command will save (=append) to a .txt file (named with the video title) the current url with the `#t=__m__s` youtube timestamp ("#t12m30s" in this example) followed by the "foo bar (...) qux!" string.
 
  ```
 https://www.youtube.com/watch?v=kRkp-uJTK7s#t=12m30s . . . . . : foo bar qux with double extra asyncronous foo bar qux!
