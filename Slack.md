@@ -24,7 +24,7 @@ bindurl .*.slack.com --mode=normal ;u hint -c div[data-sidebar-link-id="Punreads
 bindurl .*.slack.com --mode=normal ;t hint -c div[data-sidebar-link-id="Vall_threads"]
 " ;d jumps to "All DMs" directly
 bindurl .*.slack.com --mode=normal ;d hint -c div[data-sidebar-link-id="Pdms"]
-;; ;a jumps to "Mentions & Reactions" directly
+" ;a jumps to "Mentions & Reactions" directly
 bindurl .*.slack.com --mode=normal ;a hint -c div[data-sidebar-link-id="Pactivity"]
 ```
 
