@@ -11,8 +11,8 @@ Following shortcuts may override some defaults but they are only bound on `*.sla
 Pressing `f` does not really work for sidebar links and even worse, a typical Slack window contains quite a lot of links. The following binding only hints sidebar links.
 
 ```vimrc
-" ;c highlights all sidebar items
-bindurl .*.slack.com --mode=normal ;c hint -Jc div[data-sidebar-link-id]:not([data-sidebar-link-id=""]),div[data-section-channel-index]:not([data-section-channel-index=""])
+" ;s highlights all sidebar items
+bindurl .*.slack.com --mode=normal ;s hint -Jc div[data-sidebar-link-id]:not([data-sidebar-link-id=""]),div[data-section-channel-index]:not([data-section-channel-index=""])
 ```
 
 Following bindings are direct shortcuts that takes you a specific Slack window.
