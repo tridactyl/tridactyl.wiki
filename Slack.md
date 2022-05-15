@@ -12,20 +12,20 @@ Pressing `f` does not really work for sidebar links and even worse, a typical Sl
 
 ```vimrc
 " ;c highlights all sidebar items
-bindurl .*.slack.com --mode=normal ;c hint -c div[data-sidebar-link-id]:not([data-sidebar-link-id=""]),div[data-section-channel-index]:not([data-section-channel-index=""])
+bindurl .*.slack.com --mode=normal ;c hint -Jc div[data-sidebar-link-id]:not([data-sidebar-link-id=""]),div[data-section-channel-index]:not([data-section-channel-index=""])
 ```
 
 Following bindings are direct shortcuts that takes you a specific Slack window.
 
 ```vimrc
 " ;u jumps to "All unreads" directly
-bindurl .*.slack.com --mode=normal ;u hint -c div[data-sidebar-link-id="Punreads"]
+bindurl .*.slack.com --mode=normal ;u hint -Jc div[data-sidebar-link-id="Punreads"]
 " ;t jumps to "Threads" directly
-bindurl .*.slack.com --mode=normal ;t hint -c div[data-sidebar-link-id="Vall_threads"]
+bindurl .*.slack.com --mode=normal ;t hint -Jc div[data-sidebar-link-id="Vall_threads"]
 " ;d jumps to "All DMs" directly
-bindurl .*.slack.com --mode=normal ;d hint -c div[data-sidebar-link-id="Pdms"]
+bindurl .*.slack.com --mode=normal ;d hint -Jc div[data-sidebar-link-id="Pdms"]
 " ;a jumps to "Mentions & Reactions" directly
-bindurl .*.slack.com --mode=normal ;a hint -c div[data-sidebar-link-id="Pactivity"]
+bindurl .*.slack.com --mode=normal ;a hint -Jc div[data-sidebar-link-id="Pactivity"]
 ```
 
 ## Message actions
