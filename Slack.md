@@ -1,14 +1,12 @@
-# Slack web app
-
 Various Slack web app settings/bindings etc..
 
-## Shortcuts
+# Shortcuts
 
 Neither Slack web app nor the desktop app lets you define your own custom keybindings but using the web app in combination with Tridactyl we can create our own shortcuts.
 
 Following shortcuts may override some defaults but they are only bound on `*.slack.com`.
 
-### Jumping to most used sidebar links
+## Jumping to most used sidebar links
 
 Pressing `f` does not really work for sidebar links and even worse, a typical Slack window contains quite a lot of links. The following binding only hints sidebar links.
 
@@ -30,7 +28,7 @@ bindurl .*.slack.com --mode=normal ;d hint -c div[data-sidebar-link-id="Pdms"]
 bindurl .*.slack.com --mode=normal ;a hint -c div[data-sidebar-link-id="Pactivity"]
 ```
 
-### Message actions
+## Message actions
 
 Hints all messages shown on the screen and let's you select an action (like editing, deleting etc.) that you can apply on a message:
 
