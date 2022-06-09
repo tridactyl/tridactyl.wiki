@@ -1,9 +1,9 @@
 This command will open a url in the new tab, and execute js inside,
-so one *open a website and do some action* with a key or a command.
+so one can *open a website and do some action* with a key or a command.
 Any improvement is welcome.
 
 ## Usage
-First argument is the url, second arguments is the javascript in urlencode.
+First argument is the url, second argument is the javascript in urlencoding.
 Following arguments will be passed as `arguments`.
 
 ```
