@@ -21,5 +21,5 @@ set searchurls.powerthesaurus https://www.powerthesaurus.org/_search?q=
 
 The defaults are set here: https://github.com/tridactyl/tridactyl/blob/master/src/lib/config.ts#L662
 
-and the code comment above them notes how they are formatted (for e.g. inserting the search term somewher other than the end) and how to remove default ones with `setnull search.google` etc.
+and the code comment above them notes how they are formatted (for e.g. inserting the search term somewher other than the end) and how to remove default ones with `setnull searchurls.google` etc.
 
