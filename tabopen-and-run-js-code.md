@@ -1,7 +1,7 @@
 Some websites does allow searching with querystring, so user have to open it and manually input the keyword in textbox.
 The following scripts can automatically the input process with javascript:
 
-## jsurls with wait open and js
+## jsurls with js after next open
 This command should be called from jsurls, so you can use it with `open` or `tabopen` command.
 
 ### Usage
@@ -10,13 +10,13 @@ All arguments are executed with the `js` command in the next opened website.
 Combine these two features, we can execute the code in the website opened with the open or the tabopen command.
 
 ```
-set jsurls.let_me_google_that_for_you keyword => { tri.controller.acceptExCmd(`wait_open_and_js const input = document.getElementsByName("q")[0]; input.value = ${JSON.stringify(keyword)}; input.form.submit()`); return 'https://www.google.com/'}
+set jsurls.let_me_google_that_for_you keyword => { tri.controller.acceptExCmd(`js_after_next_open const input = document.getElementsByName("q")[0]; input.value = ${JSON.stringify(keyword)}; input.form.submit()`); return 'https://www.google.com/'}
 tabopen let_me_google_that_for_you firefox tridactyl add-on
 ```
 
 ### Install
 ```
-command wait_open_and_js jsb -d︿ const code=JS_ARGS.join(' '); const open=browser.webNavigation.onCompleted;const promise=new Promise(ok=>{const nextOpen=e=>{open.removeListener(nextOpen);ok()};open.addListener(nextOpen)});void promise.then(x=>{js(code)}); ︿
+command js_after_next_open jsb -d︿ const code=JS_ARGS.join(' '); const open=browser.webNavigation.onCompleted;const promise=new Promise(ok=>{const nextOpen=e=>{open.removeListener(nextOpen);ok()};open.addListener(nextOpen)});void promise.then(x=>{js(code)}); ︿
 ```
 
 ## tabopen and js
