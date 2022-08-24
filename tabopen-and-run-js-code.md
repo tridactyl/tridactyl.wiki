@@ -1,12 +1,12 @@
 Some websites does allow searching with querystring, so user have to open it and manually input the keyword in textbox.
-The following script can automatically the input process with javascript:
+The following scripts can automatically the input process with javascript:
 
 ## jsurls with wait open and js
 This command should be called from jsurls, so you can use it with `open` or `tabopen` command.
 
 ### Usage
 jsurls can execute js code and open a url, and the command `wait_open_and_js` will wait the next open website and execute the js code in it.
-All arguments are joined and executed with the `eval` in the next opened website.
+All arguments are executed with the `js` command in the next opened website.
 Combine these two features, we can execute the code in the website opened with the open or the tabopen command.
 
 ```
