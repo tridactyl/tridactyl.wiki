@@ -1,8 +1,30 @@
+Some websites does allow searching with querystring, so user have to open it and manually input the keyword in textbox.
+The following script can automatically the input process with javascript:
+
+## jsurls with wait open and js
+This command should be called from jsurls, so you can use it with `open` or `tabopen` command.
+
+### Usage
+jsurls can execute js code and open a url, and the command `wait_open_and_js` will wait the next open website and execute the js code in it.
+All arguments are joined and executed with the `eval` in the next opened website.
+Combine these two features, we can execute the code in the website opened with the open or the tabopen command.
+
+```
+set jsurls.let_me_google_that_for_you keyword => { tri.controller.acceptExCmd(`wait_open_and_js const input = document.getElementsByName("q")[0]; input.value = ${JSON.stringify(keyword)}; input.form.submit()`); return 'https://www.google.com/'}
+tabopen let_me_google_that_for_you firefox tridactyl add-on
+```
+
+### Install
+```
+command wait_open_and_js jsb -d︿ const code=JS_ARGS.join(' '); const open=browser.webNavigation.onCompleted;const promise=new Promise(ok=>{const nextOpen=e=>{open.removeListener(nextOpen);ok()};open.addListener(nextOpen)});void promise.then(x=>{js(code)}); ︿
+```
+
+## tabopen and js
 This command will open a url in the new tab, and execute js inside,
 so one can *open a website and do some action* with a key or a command.
 Any improvement is welcome.
 
-## Usage
+### Usage
 First argument is the url, second argument is the javascript in urlencoding.
 Following arguments will be passed as `arguments`.
 
@@ -22,7 +44,7 @@ Open a online QRCode generator and generate the QRCode with the clipboard conten
 tabopen_and_js https://www.nayuki.io/page/qr-code-generator-library const%20e=document.getElementById("text-input");e.value=await%20tri.excmds.getclip('clipboard'),e.dispatchEvent(new%20Event("input")),window.scrollTo(0,e.getBoundingClientRect().top) 
 ```
 
-## Installation
+### Installation
 Tridactyl command:
 
 ```
