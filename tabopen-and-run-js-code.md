@@ -28,10 +28,13 @@ Any improvement is welcome.
 First argument is the url, second argument is the javascript in urlencoding.
 Following arguments will be passed as `arguments`.
 
+If the first argument is `-s` or `--switch`, it will switch to a existing tab with the same url if exist instead open a new tab.
+
 ```
 # tabopen_and_js url urlencode_javascript
 tabopen_and_js https://github.com/ alert('hello%20world!')
 tabopen_and_js https://github.com/ alert(arguments[0]+arguments[1]) hello wrold
+tabopen_and_js -s https://github.com/ alert(arguments[0]+arguments[1]) hello wrold
 ```
 
 The `await` and `tri.*` API do work, and the whole code is wrapped in a async function.
@@ -41,29 +44,48 @@ The arguments are always strings.
 Open a online QRCode generator and generate the QRCode with the clipboard content.
 
 ```
-tabopen_and_js https://www.nayuki.io/page/qr-code-generator-library const%20e=document.getElementById("text-input");e.value=await%20tri.excmds.getclip('clipboard'),e.dispatchEvent(new%20Event("input")),window.scrollTo(0,e.getBoundingClientRect().top) 
+tabopen_and_js -s https://www.nayuki.io/page/qr-code-generator-library const%20e=document.getElementById("text-input");e.value=await%20tri.excmds.getclip('clipboard'),e.dispatchEvent(new%20Event("input")),window.scrollTo(0,e.getBoundingClientRect().top) 
 ```
 
 ### Installation
 Tridactyl command:
 
 ```
-command tabopen_and_js js -d@ void function(){async function executeInUrl(url,script,...args){const tab=await tri.excmds.tabopen(url);tri.browserBg.tabs.update(tab.id,{active:true});const code=`void async function () { ${script} }(...${JSON.stringify(args)})`;await tri.browserBg.tabs.executeScript(tab.id,{code:code})}executeInUrl(JS_ARGS[1],decodeURIComponent(JS_ARGS[2]),...JS_ARGS.slice(3))}(); @
+command tabopen_and_js js -d@ void function(){let switchTo=false;if("-s"==JS_ARGS[1]){JS_ARGS.shift();switchTo=true}void async function(url,js,...args){let tab;if(switchTo){try{tab=await taball(url)}catch(notFound){tab=null}do{await sleep(100);tab=(await tri.browserBg.tabs.query({url:url}))[0]}while(tab&&(tab.discarded||"loading"==tab.status))}if(!tab)tab=await tri.excmds.tabopen(url);const code=`void async function () { ${js} }(...${JSON.stringify(args)})`;await tri.browserBg.tabs.executeScript({code:code})}(JS_ARGS[1],decodeURIComponent(JS_ARGS[2]),...JS_ARGS.slice(3))}(); @
 ```
 
 Pretty JavaScript:
 
 ```js
-void function () {
-	async function executeInUrl(url, script, ...args) {
-		const tab = await tri.excmds.tabopen(url)
-		tri.browserBg.tabs.update(tab.id, {active: true})
-		const code = `void async function () { ${script} }(...${JSON.stringify(args)})`
-		await tri.browserBg.tabs.executeScript(tab.id, {code})
-	}
-	executeInUrl(JS_ARGS[1], decodeURIComponent(JS_ARGS[2]), ...JS_ARGS.slice(3))
-}()
+void function() {
+    let switchTo = false;
+    if ("-s" == JS_ARGS[1]) {
+        JS_ARGS.shift();
+        switchTo = true;
+    }
+    void async function(url, js, ...args) {
+        let tab;
+        if (switchTo) {
+            try {
+                tab = await taball(url);
+            } catch (notFound) {
+                tab = null;
+            }
+            do {
+                await sleep(100);
+                tab = (await tri.browserBg.tabs.query({
+                    url: url
+                }))[0];
+            } while (tab && (tab.discarded || "loading" == tab.status));
+        }
+        if (!tab) tab = await tri.excmds.tabopen(url);
+        const code = `void async function () { ${js} }(...${JSON.stringify(args)})`;
+        await tri.browserBg.tabs.executeScript({
+            code: code
+        });
+    }(JS_ARGS[1], decodeURIComponent(JS_ARGS[2]), ...JS_ARGS.slice(3));
+}();
 ```
 
 ## Limitation
-The context will get lost if the page unload (E.g: submit a form).
+The javascript context will get lost if the page unload (E.g: submit a form).
