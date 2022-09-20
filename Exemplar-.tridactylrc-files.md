@@ -37,3 +37,16 @@ https://github.com/glacambre/.dotfiles/blob/master/default/.config/tridactyl/tri
 
 https://github.com/noctuid/dotfiles/blob/master/browsing/.config/tridactyl/.tridactylrc
 
+## gholk's
+
+- Does not follow the default binding style.
+
+- Many bindings are on the left hand side (so your right hand can use the mouse).
+
+- Contain a lot of js and alias, and every command block are sorted.
+
+- Very large, contain very long lines. Firefox sync does not work for it.
+
+- Work without native messenger.
+
+https://git.ccns.io/gholk/dot-public/-/blob/master/tridactylrc
