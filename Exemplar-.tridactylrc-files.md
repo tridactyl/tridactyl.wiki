@@ -39,7 +39,7 @@ https://github.com/noctuid/dotfiles/blob/master/browsing/.config/tridactyl/.trid
 
 ## gholk's
 
-- Does not follow the default binding style.
+- Changes Tridactyl's binds quite a lot.
 
 - Many bindings are on the left hand side (so your right hand can use the mouse).
 
