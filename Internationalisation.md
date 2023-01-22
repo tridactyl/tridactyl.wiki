@@ -1,4 +1,48 @@
-# Using Tridactyl with a Cyrillic keyboard layout
+# Make tridactyl layout-independent (Since 1.23.1)
+Set *keyboardlayoutbase* to the desired layout and then set *keyboardlayoutforce* to true.
+
+After that tridactyl will treat all shortcuts as if you use the selected layout,
+regardless of the layout selected in OS.  
+Examples:
+## qwerty
+```
+set keyboardlayoutbase qwerty
+set keyboardlayoutforce true
+```
+## azerty
+```
+set keyboardlayoutbase azerty
+set keyboardlayoutforce true
+```
+## german
+```
+set keyboardlayoutbase german
+set keyboardlayoutforce true
+```
+## dvorak
+```
+set keyboardlayoutbase dvorak
+set keyboardlayoutforce true
+```
+## uk
+```
+set keyboardlayoutbase uk
+set keyboardlayoutforce true
+```
+## bepo (but you probably want azerty?)
+```
+set keyboardlayoutbase bepo
+set keyboardlayoutforce true
+```
+## ca
+```
+set keyboardlayoutbase ca
+set keyboardlayoutforce true
+```
+For further customization you can set separate mappings with *keyboardlayoutoverrides*
+or open an issue to include your layout. In the latter case, provide the output of [this](https://gistpreview.github.io/?324119c773fac31651f6422087b36804) tool.
+# Before 1.23.1 (legacy, not recommended)
+## Using Tridactyl with a Cyrillic keyboard layout
 
 The following makes the left column of key presses appear to Tridactyl as if they were the right column of keys. Credit goes to @dydascal. Add it to your tridactylrc if you have the native messenger installed.
 
@@ -79,7 +123,7 @@ keymap Я Z
 set keytranslatemodes.ignoremaps true
 set keytranslatemodes.hintmaps true
 ```
-# Using Tridactyl with a bépo keyboard layout / Utiliser Tridactyl avec une disposition de clavier bépo
+## Using Tridactyl with a bépo keyboard layout / Utiliser Tridactyl avec une disposition de clavier bépo
 
 ```
 keymap b a
@@ -114,7 +158,7 @@ keymap g ;
 keymap h :
 keymap f !
 ```
-# Using Tridactyl with an Arabic keyboard layout / استخدام Tridactyl بكيبورد عربية
+## Using Tridactyl with an Arabic keyboard layout / استخدام Tridactyl بكيبورد عربية
 ```
 keymap ش a
 keymap ِ A
