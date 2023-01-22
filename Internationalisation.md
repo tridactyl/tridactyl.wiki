@@ -1,4 +1,4 @@
-# Make tridactyl layout-independent (Since 1.23.1)
+# Make tridactyl layout-independent (Since 1.23.1 or pre6655)
 Set *keyboardlayoutbase* to the desired layout and then set *keyboardlayoutforce* to true.
 
 After that tridactyl will treat all shortcuts as if you use the selected layout,
