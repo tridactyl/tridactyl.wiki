@@ -35,7 +35,7 @@ https://github.com/glacambre/.dotfiles/blob/master/default/.config/tridactyl/tri
 
 - Contains a list of issues noctuid has with Tridactyl, many of which have been fixed
 
-https://github.com/noctuid/dotfiles/blob/master/browsing/.config/tridactyl/.tridactylrc
+https://github.com/noctuid/dotfiles/blob/92b841cb61b7ea2512193b015c3ca6d2cfe3ab71/browsing/.config/tridactyl/tridactylrc
 
 ## gholk's
 
