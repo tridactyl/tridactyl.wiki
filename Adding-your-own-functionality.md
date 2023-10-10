@@ -1,6 +1,6 @@
 Adding a feature by writing a custom command
 
-Close all tabs based on a keyword in its URL.
+### Close all tabs based on a keyword in its URL
 
 `
 :command tabcloseallbykeyword jsb -p browser.tabs.query({}).then(tabs => tabs.forEach( t => { if(t.url.includes(JS_ARG)) browser.tabs.remove(t.id) }))
@@ -44,3 +44,23 @@ Finally, using your text-editor, write the custom command to your `.tridactylrc`
 
 Reload the RC-file `:source` and retest your custom command.
 
+### Combine builtin commands together to implement new functionality
+
+In tridactyl:
+
+- `:tab ...` command changes active tab.
+- `:tabopen ...` command creates a new tab.
+
+Suppose you want to combine these two commands to switch to tab if it is open or create it if it is not. You can create a custom command like 
+
+`:command tab_switch_or_open js -d@ let args=JS_ARGS.slice(1); tri.excmds.tab(...args).catch(e => tri.excmds.tabopen(...args)) @`
+
+After that you can do `:tab_switch_or_open github.com` and if Github is open in your tabs, it will switch to it. If it is not in your tabs, it will create a new tab and open github.com
+
+You can also add this command to your config like the previous one.
+
+Finally, you can create a binding to run your command more easily. I will override the binding `b`:
+
+`:bind b fillcmdline tab_switch_or_open`
+
+Now, if I press `b` in normal mode, I can quickly execute my custom command.
