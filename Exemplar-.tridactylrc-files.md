@@ -2,7 +2,7 @@
 
 - Install the native messenger (follow `:nativeinstall`'s instructions in Tridactyl)
 
-- Put your RC file in ~/.tridactylrc or ~/.config/tridactyl/tridactylrc (with underscores instead of full-stops supported for ease of use on Windows). Also respects `XDG_CONFIG_DIR` if you care about that sort of thing.
+- Put your RC file in ~/.tridactylrc or ~/.config/tridactyl/tridactylrc (with underscores instead of full-stops supported for ease of use on Windows). Also respects `XDG_CONFIG_HOME` if you care about that sort of thing.
 
 - Run `:source` in Tridactyl or `:restart` (NB: `:restart` has a small chance of losing your tabs, back up your session if you care about it).
 
