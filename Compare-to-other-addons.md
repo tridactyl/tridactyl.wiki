@@ -14,7 +14,7 @@ so you can do nearly anything addons can do in tridactyl.
 
 If other addons accept message from other addons,
 you can send message (`browser.sendMessage()`) to them,
-like [Tree Style Tab](https://github.com/tridactyl/tridactyl/issues/377) or [WebScrapBook](https://github.com/danny0838/webscrapbook).
+like [Tree Style Tab](https://github.com/tridactyl/tridactyl/issues/377) or [[Webscrapbook Integration]].
 You may need to write the code to send message.
 
 ## Insert mode command
@@ -27,7 +27,7 @@ If you install the native-messenger, you can run command in system-shell,
 like open editor to edit the content in textarea.
 
 ## Custom mode
-You can define minor mode like video mode in [[How-to-define-custom-mode]],
+You can define minor mode like video mode in [[How to define custom mode]],
 so you can use `h` `l` to seek in video.
 
 ## Drawback
