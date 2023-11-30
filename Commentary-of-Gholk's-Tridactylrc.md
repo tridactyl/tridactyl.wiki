@@ -23,7 +23,8 @@ to read or modify them, just prettify it.
 I just work in this way.
 
 ## Live easier without native messenger
-The [mktridactylrc fix] (alias mktp) command will output a sorted and tidy tridactylrc to clipboard.
+The [mktridactylrc fix] (alias mktp) command will output a sorted and tidy tridactylrc;
+copy it with `composite mktridactylrc_fix | yank` .
 It will skip the default binding and sort the rc,
 so the line number of rc will be stable and we can track it with git.
 
