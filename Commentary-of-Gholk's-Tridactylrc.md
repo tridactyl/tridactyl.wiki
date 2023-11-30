@@ -16,6 +16,12 @@ Moreover, the commands (or configs) often require some other commands to work.
 Mostly I will not mention the required commands;
 you have to find them yourself or just source the whole rc.
 
+### uglify js
+All javascript are uglify to one line (but not compressed),
+to read or modify them, just prettify it.
+(with `uglifyjs -b`, firefox's devtool or something else)
+I just work in this way.
+
 ## Live easier without native messenger
 The [mktridactylrc fix] (alias mktp) command will output a sorted and tidy tridactylrc to clipboard.
 It will skip the default binding and sort the rc,
