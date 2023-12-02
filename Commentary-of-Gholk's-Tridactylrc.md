@@ -47,6 +47,77 @@ we will be able to use `source --clipboard` directly soon.
 
 [source string]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L407
 
+## Reuse js code
+There is a useful [jse] command, which define many useful functions,
+and we can reuse them because tridactyl will recursive expand the command alias
+and append the argument strings.
+
+For example, if we define:
+
+```
+command jse js let $ = q => document.querySelector(q);
+command js_body jse let body = $('body');
+command body_green js_body body.style.backgroundColor = 'green'
+```
+
+The command `body_green` will expand to:
+
+```
+body_green
+# -> js_body body.style.backgroundColor = 'green'
+# -> jse let body = $('body'); body.style.backgroundColor = 'green'
+# -> js let $ = q => document.querySelector(q); let body = $('body'); body.style.backgroundColor = 'green'
+```
+
+### in js context
+If you are already in js context and want to reuse the code,
+use the `$ex` function defined in [jse]
+and make sure the command's js codes will evaluate to the value you want.
+
+If you define:
+
+```
+command body_exp js document.body
+```
+
+the `await $ex('body_exp')` or `composite body_exp | js -p JS_ARG` will evaluate to the `document.body`,
+but we will not be able to do `body_exp body.appendChild(sth)`.
+
+to reuse code in both js context and command expansion context,
+I define command like this:
+
+```
+command js_body let body = document.body; body;
+```
+
+These statement still evaluate (the `eval` function in js) to body, and we also have a body variable,
+or just manually make the last statement be the value you want: `await $ex('js_body body')`.
+
+To get more than one value: `let [$, $all] = await $ex('jse [$, $all]')`
+
+### useful js commands
+[jse], `jsep` and `jse@` are commands define `$` `$all` `$ex` `$d` `$w` `run`.
+jsep same to `js -p`, and `jse@` is same to `js -d@` (you have to add the `@` to close the command).
+`$ $all` is similar to querySelector and querySelectorAll, $ex async execute a ex command, $d is document and $w is window.
+`run` is use to execute a wrap async function, so you don't need to `(async () => { /* async code here */ })()`,
+just `run(async () => { /* async */ })`.
+
+[ex input node] define the `node` to the `<input>` of the ex cmdline and all the `jse` function.
+use the `node.value` to access ex cmdline's content.
+
+[video with] define the `video` to a video element in the page and all the `jse` function.
+
+`drop_with` see [UI to drop file].
+
+[UI to drop file]: #UI-to-drop-file
+
+`hint_with` see [UI to select element] *TODO*.
+
+[jse]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L370-372
+[ex input node]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L340
+[video with]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L437
+[UI to select element]: #UI-to-select-element
+
 ## UI to drop file
 use the [drop with] command to open cmdline and accept droping file on it one time.
 you have to set the `onDrop` callback on the `drop with` command.
