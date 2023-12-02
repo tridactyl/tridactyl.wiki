@@ -71,7 +71,7 @@ body_green
 
 ### useful js commands
 [jse], `jsep` and `jse@` are commands define `$` `$all` `$ex` `$d` `$w` `run`.
-jsep same to `js -p`, and `jse@` is same to `js -d@` (you have to add the `@` to close the command).
+jsep is same to `js -p`, and `jse@` is same to `js -d@` (you have to add the `@` to close a delimiter command).
 `$ $all` is similar to querySelector and querySelectorAll, $ex async execute a ex command, $d is document and $w is window.
 `run` is use to execute a wrap async function, so you don't need to `(async () => { /* async code here */ })()`,
 just `run(async () => { /* async */ })`.
