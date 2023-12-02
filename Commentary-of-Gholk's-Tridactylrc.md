@@ -69,32 +69,6 @@ body_green
 # -> js let $ = q => document.querySelector(q); let body = $('body'); body.style.backgroundColor = 'green'
 ```
 
-### in js context
-If you are already in js context and want to reuse the code,
-use the `$ex` function defined in [jse]
-and make sure the command's js codes will evaluate to the value you want.
-
-If you define:
-
-```
-command body_exp js document.body
-```
-
-the `await $ex('body_exp')` or `composite body_exp | js -p JS_ARG` will evaluate to the `document.body`,
-but we will not be able to do `body_exp body.appendChild(sth)`.
-
-to reuse code in both js context and command expansion context,
-I define command like this:
-
-```
-command js_body let body = document.body; body;
-```
-
-These statement still evaluate (the `eval` function in js) to body, and we also have a body variable,
-or just manually make the last statement be the value you want: `await $ex('js_body body')`.
-
-To get more than one value: `let [$, $all] = await $ex('jse [$, $all]')`
-
 ### useful js commands
 [jse], `jsep` and `jse@` are commands define `$` `$all` `$ex` `$d` `$w` `run`.
 jsep same to `js -p`, and `jse@` is same to `js -d@` (you have to add the `@` to close the command).
@@ -117,6 +91,34 @@ use the `node.value` to access ex cmdline's content.
 [ex input node]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L340
 [video with]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L437
 [UI to select element]: #UI-to-select-element
+
+### in js context
+If you are already in js context and want to reuse the code,
+use the `$ex` function defined in [jse]
+and make sure the command's js codes will evaluate to the value you want.
+The $ex command not only execute the ex command but also return a promise
+which resolve to the command's return value.
+
+If you define:
+
+```
+command body_exp js document.body
+```
+
+the `await $ex('body_exp')` or `composite body_exp | js -p JS_ARG` will evaluate to the `document.body`,
+but we will not be able to do `body_exp body.appendChild(sth)`.
+
+to reuse code in both js context and command expansion context,
+I define command like this:
+
+```
+command js_body let body = document.body; body;
+```
+
+These statement still evaluate (the `eval` function in js) to body, and we also have a body variable,
+or just manually make the last statement be the value you want: `await $ex('js_body body')`.
+
+To get more than one value: `let [$, $all] = await $ex('jse [$, $all]')`
 
 ## UI to drop file
 use the [drop with] command to open cmdline and accept droping file on it one time.
