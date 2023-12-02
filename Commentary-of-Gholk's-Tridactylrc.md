@@ -22,7 +22,10 @@ to read or modify them, just prettify it.
 (with `uglifyjs -b`, firefox's devtool or something else)
 I just work in this way.
 
-## Live easier without native messenger
+## version control about tridactylrc
+Tridactyl sometimes mess up the persistent config store in browser,
+and it will be hard to maintain a clean rc file without the native messenger and the `source` command.
+
 The [mktridactylrc fix] (alias mktp) command will output a sorted and tidy tridactylrc;
 copy it with `composite mktridactylrc_fix | yank` .
 It will skip the default binding and sort the rc,
