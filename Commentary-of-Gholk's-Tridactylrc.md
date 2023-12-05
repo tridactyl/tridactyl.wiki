@@ -114,11 +114,11 @@ to reuse code in both js context and command expansion context,
 I define command like this:
 
 ```
-command js_body let body = document.body; body;
+command js_body js let body = document.body; body;
 ```
 
 These statement still evaluate (the `eval` function in js) to body, and we also have a body variable,
-or just manually make the last statement be the value you want: `await $ex('js_body body')`.
+or just manually make the last statement be the value you want: `await $ex('js_body let child = body.firstChild; child')`.
 
 To get more than one value: `let [$, $all] = await $ex('jse [$, $all]')`
 
