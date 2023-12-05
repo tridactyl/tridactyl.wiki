@@ -76,10 +76,12 @@ jsep is same to `js -p`, and `jse@` is same to `js -d@` (you have to add the `@`
 `run` is use to execute a wrap async function, so you don't need to `(async () => { /* async code here */ })()`,
 just `run(async () => { /* async */ })`.
 
-[ex input node] define the `node` to the `<input>` of the ex cmdline and all the `jse` function.
+[ex input node] define the `node` to the `<input>` of the ex cmdline and all the `jse` function,
+and return the node in *js context*.
 use the `node.value` to access ex cmdline's content.
 
-[video with] define the `video` to a video element in the page and all the `jse` function.
+[video with] define the `video` to a video element in the page and all the `jse` function,
+and return the video in js context.
 
 `drop_with` see [UI to drop file].
 
