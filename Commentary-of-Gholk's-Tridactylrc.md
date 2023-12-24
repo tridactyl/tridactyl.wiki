@@ -143,5 +143,5 @@ to source without sanitise, remove the `'santise tridactyllocal\n' +` in the cmd
 Press [`<C-s>` in ex mode][ex cache save] will save the content in command line,
 and next time you press [`:` to open command line][ex cache show] the save content will present.
 
-[ex cache save]: https://git.ccns.io/gholk/dot-public/-/blob/40a1c12c/tridactylrc#L76
-[ex cache show]: https://git.ccns.io/gholk/dot-public/-/blob/40a1c12c/tridactylrc#L326
+[ex cache save]: https://git.ccns.io/gholk/dot-public/-/blob/e803d150/tridactylrc#L76
+[ex cache show]: https://git.ccns.io/gholk/dot-public/-/blob/e803d150/tridactylrc#L326
