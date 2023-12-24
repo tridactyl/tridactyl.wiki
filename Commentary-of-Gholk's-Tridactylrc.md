@@ -33,19 +33,11 @@ so the line number of rc will be stable and we can track it with git.
 
 [mktridactylrc fix]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L381
 
-The [source clipboard] command can source tridactylrc from clipboard.
+The `source --clipboard` command can source tridactylrc from clipboard.
+To use my rc, just copy the whole rc file and call the `source --clipboard` command.
 note it will not sanitise. To sanitise and source, use the [source clipboard sanitise] command.
 
-[source clipboard]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L402
 [source clipboard sanitise]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L403
-
-### bootstrap
-To bootstrap my rc, first copy the [source string], then `source_clipboard`,
-and you can copy the whole file and `source_clipboard`.
-
-we will be able to use `source --clipboard` directly soon.
-
-[source string]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L407
 
 ## Reuse js code
 There is a useful [jse] command, which define many useful functions,
@@ -146,3 +138,10 @@ the rc will be prepand a `sanitise tridactyllocal` command so the config will be
 to source without sanitise, remove the `'santise tridactyllocal\n' +` in the cmdline.
 
 [source drop]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L406
+
+## save and resume the content in ex commandline
+Press [`<C-s>` in ex mode][ex cache save] will save the content in command line,
+and next time you press [`:` to open command line][ex cache show] the save content will present.
+
+[ex cache save]: https://git.ccns.io/gholk/dot-public/-/blob/40a1c12c/tridactylrc#L76
+[ex cache show]: https://git.ccns.io/gholk/dot-public/-/blob/40a1c12c/tridactylrc#L326
