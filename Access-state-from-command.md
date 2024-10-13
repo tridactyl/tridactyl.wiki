@@ -1,13 +1,13 @@
-Tridactyl store some browser-wide state in `state` (`src/state.ts`), including history commands, marks (the `markadd` command) and jump marks (the `jumpprev` command).
+Tridactyl stores some browser-wide state in `state` (`src/state.ts`), including history commands, marks (the `markadd` command) and jump marks (the `jumpprev` command).
 If you are going to define some commands which require a browser-wide storage, the `state` is a good storage for you.
 
 ## Write
 As the comment in state.ts said, just `state.foo = 'bar'` is enough. The assignment will propagate to the whole scope (the background script, in fact) asynchronously.
 
-If you want to wait the propagation finishing, you shoud use the postMessage way as the state Proxy.
+If you want to wait the propagation finishing, you should use the postMessage way as the state Proxy.
 
 ## Read
-Althought the state.ts say script can access the values stored in state with `State.getAsync`, the getAsync is undefined in the `:js` scope [^1].
+Although the state.ts say script can access the values stored in state with `State.getAsync`, the getAsync function is undefined in the `:js` scope [^1].
 In fact, the `getAsync` function defined in the `state.ts` use the postMessage
 to request the background script to return the value if it is called not called in the background,
 so we can define a function to read the value just like what getAsync do:
@@ -50,4 +50,4 @@ To take care of the special character you can use the JSON.stringify to encode a
 
 ## Some other storage choice
 * `tri.*` in background script, can access with `const foo = await jsb('tri.foo')` and ``await jsb(`tri.foo = ${foo+1}`)`` in content script (the scope of `js`). This is never persistent.
-* Tridactyl config, juse call the `get` and the `set` commands, or call `tri.config.{get,set}`. This is always persistent.
+* Tridactyl config, use call the `get` and the `set` commands, or call `tri.config.{get,set}`. This is always persistent.
