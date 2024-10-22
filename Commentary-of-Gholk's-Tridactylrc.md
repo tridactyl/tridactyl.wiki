@@ -114,6 +114,62 @@ or just manually make the last statement be the value you want: `await $ex('js_b
 
 To get more than one value: `let [$, $all] = await $ex('jse [$, $all]')`
 
+### play with JS_ARG command
+If a command is defined with `js -p` and do something with the special variable `JS_ARG`,
+reusing it will be a little tricky.
+
+In fact, the `js -p` will simply take the previous command's return value in the composite context,
+or take the string after the last space, as the `JS_ARG`.
+
+given a simple command show:
+`command show js -p var show = msg => fillcmdline('# ' + msg); show(JS_ARG);`
+
+call it:
+
+```
+show foo
+# -> js -p var show = msg => fillcmdline('# ' + msg); show(JS_ARG); foo
+# -> js var JS_ARG = 'foo'; var show = msg => fillcmdline('# ' + msg); show(JS_ARG);
+```
+
+To reuse the defined function in it, we have to pre-define some special value which make command do nothing.
+
+##### special string
+`command show js -p var show = msg => fillcmdline('# ' + msg); if (JS_ARG != '//nop//') show(JS_ARG);`
+
+```js
+$ex('show foo') // fillcmdline # foo
+var x = await $ex('show 1 // foo')
+// -> js -p var show = msg => fillcmdline('# ' + msg); if (JS_ARG != 'nop') show(JS_ARG); 1 // foo
+// -> js var JS_ARG = 'foo'; var show = msg => fillcmdline('# ' + msg); if (JS_ARG != 'nop') show(JS_ARG); 1 //
+// x == 1, fillcmdline foo
+
+var show = await $ex('show show //nop//')
+// show == msg => fillcmdline('# ' + msg), JS_ARG == '//nop//'
+show('some message') // you can use the show function here.
+```
+
+##### accept only non-string value
+`command show js -p var show = msg => fillcmdline('# ' + msg); if (typeof JS_ARG == 'object') show(JS_ARG.msg); ;`
+
+The last semicolon will become the JS_ARG if nothing pass as argument,
+and act as a empty statement if any js code passed as argument.
+
+In this case, call show in cmdline will always do nothing.
+One can only trigger the side effect like:
+
+ - `composte js {msg: 'hey'} | show`
+ - `jse tri._wrap = {msg: 'hey'}; $ex('composite js tri._wrap | show').then(() => tri._wrap = null)`
+
+and get the defined function like:
+
+```js
+var show = await $ex('show show // nop')
+// -> js -p var show = msg => fillcmdline('# ' + msg); if (typeof JS_ARG == 'object') show(JS_ARG.msg); ; show // nop
+// -> js var JS_ARG = 'nop'; var show = msg => fillcmdline('# ' + msg); if (typeof JS_ARG == 'object') show(JS_ARG.msg); ; show
+show({msg: 'some message'})
+```
+
 ## UI to drop file
 use the [drop with] command to open cmdline and accept droping file on it one time.
 you have to set the `onDrop` callback on the `drop with` command.
