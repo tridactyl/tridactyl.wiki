@@ -50,3 +50,9 @@ https://github.com/noctuid/dotfiles/blob/92b841cb61b7ea2512193b015c3ca6d2cfe3ab7
 - Work without native messenger.
 
 https://git.ccns.io/gholk/dot-public/-/blob/master/tridactylrc
+
+## dmr's gmail example
+
+Shows how to configure tridactyl so that you can use gmail's keybinds instead of shadowing them with tridactyls
+
+https://gist.github.com/dradetsky/12b1e1aba4b699240b3e4ff266bdf3c8
