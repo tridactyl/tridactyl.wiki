@@ -201,3 +201,32 @@ and next time you press [`:` to open command line][ex cache show] the save conte
 
 [ex cache save]: https://git.ccns.io/gholk/dot-public/-/blob/e803d150/tridactylrc#L76
 [ex cache show]: https://git.ccns.io/gholk/dot-public/-/blob/e803d150/tridactylrc#L326
+
+## minor mode
+something like minor mode:
+
+```js
+// command mode-minor-set js ...
+async function modeMinorSet(minor, lmap) {
+    const h = location.hash || '#'
+    history.pushState({}, '', `${h}&--gholk-minor=${minor}`
+
+    // force tridactyl clean cache
+    await tri.excmds.set("keymap_cache_update", Date.now())
+    // generate keymap with new url
+    for (const m of lmap) tri.keyseq.keyMap(m)
+
+    window.addEventListener('popstate',
+        e => {e.stopImmediatePropagation()},
+        {capture: true, once: true}
+    )
+    history.back() // remove hash
+}
+```
+
+```
+bindurl &--gholk-minor=annotate& --mode=visual c some-command
+mode-minor-set modeMinorSet('annotate', ['vmaps'])
+```
+
+Now we can use bindings in `&--gholk-minor=annotate&`
