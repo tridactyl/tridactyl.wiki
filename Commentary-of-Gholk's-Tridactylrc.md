@@ -209,7 +209,9 @@ something like minor mode:
 // command mode-minor-set js ...
 async function modeMinorSet(minor, lmap) {
     const h = location.hash || '#'
-    history.pushState({}, '', `${h}&--gholk-minor=${minor}`
+    history.pushState(0, '', `${h}&--gholk-minor=${minor}&`)
+    // 0 because object from web-extension context
+    // throw error in web page's js
 
     // force tridactyl clean cache
     await tri.excmds.set("keymap_cache_update", Date.now())
