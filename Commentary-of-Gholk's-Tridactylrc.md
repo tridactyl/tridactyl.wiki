@@ -2,8 +2,8 @@ I would share commentaris about my tridactylrc here,
 which may be helpfull. I really think some of they are interesting.
 Anyone's commentary or improvement are welcome too.
 
-The masked rc is publicly hosted on a self-host gitlab server:
-https://git.ccns.io/gholk/dot-public/-/blob/master/tridactylrc .
+The masked rc is publicly hosted on the following forgejo server:
+https://git.disroot.org/gholk/dot-file/src/branch/main/tridactylrc .
 The personal information is removed (some bindurl and seturl commands),
 and so do the commit log.
 Contact me if you really want to read them.
@@ -31,13 +31,13 @@ copy it with `composite mktridactylrc_fix | yank` .
 It will skip the default binding and sort the rc,
 so the line number of rc will be stable and we can track it with git.
 
-[mktridactylrc fix]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L381
+[mktridactylrc fix]: https://git.disroot.org/gholk/dot-file/src/commit/ed63271/tridactylrc#L381
 
 The `source --clipboard` command can source tridactylrc from clipboard.
 To use my rc, just copy the whole rc file and call the `source --clipboard` command.
 note it will not sanitise. To sanitise and source, use the [source clipboard sanitise] command.
 
-[source clipboard sanitise]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L403
+[source clipboard sanitise]: https://git.disroot.org/gholk/dot-file/src/commit/ed63271/tridactylrc#L403
 
 ## Reuse js code
 There is a useful [jse] command, which define many useful functions,
@@ -81,9 +81,9 @@ and return the video in js context.
 
 `hint_with` see [UI to select element] *TODO*.
 
-[jse]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L370-372
-[ex input node]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L340
-[video with]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L437
+[jse]: https://git.disroot.org/gholk/dot-file/src/commit/ed63271/tridactylrc#L370-372
+[ex input node]: https://git.disroot.org/gholk/dot-file/src/commit/ed63271/tridactylrc#L340
+[video with]: https://git.disroot.org/gholk/dot-file/src/commit/ed63271/tridactylrc#L437
 [UI to select element]: #UI-to-select-element
 
 ### in js context
@@ -181,7 +181,7 @@ drop_with onDrop = dropEvent => fillcmdline('# the file you drop is ' + dropEven
 
 will open the ex cmdline, wait you drop the file on it, and show the filename you drop.
 
-[drop with]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L335
+[drop with]: https://git.disroot.org/gholk/dot-file/src/commit/ed63271/tridactylrc#L335
 
 To read the file content, you need the `FileReader` or `ArrayBuffer` api;
 see the [source drop] command.
@@ -193,14 +193,14 @@ and prepare a command to source it (you need to press enter after drop the file)
 the rc will be prepand a `sanitise tridactyllocal` command so the config will be clean.
 to source without sanitise, remove the `'santise tridactyllocal\n' +` in the cmdline.
 
-[source drop]: https://git.ccns.io/gholk/dot-public/-/blob/ed63271/tridactylrc#L406
+[source drop]: https://git.disroot.org/gholk/dot-file/src/commit/ed63271/tridactylrc#L406
 
 ## save and resume the content in ex commandline
 Press [`<C-s>` in ex mode][ex cache save] will save the content in command line,
 and next time you press [`:` to open command line][ex cache show] the save content will present.
 
-[ex cache save]: https://git.ccns.io/gholk/dot-public/-/blob/e803d150/tridactylrc#L76
-[ex cache show]: https://git.ccns.io/gholk/dot-public/-/blob/e803d150/tridactylrc#L326
+[ex cache save]: https://git.disroot.org/gholk/dot-file/src/commit/e803d150/tridactylrc#L76
+[ex cache show]: https://git.disroot.org/gholk/dot-file/src/commit/e803d150/tridactylrc#L326
 
 ## minor mode
 something like minor mode:
