@@ -202,6 +202,41 @@ and next time you press [`:` to open command line][ex cache show] the save conte
 [ex cache save]: https://git.disroot.org/gholk/dot-file/src/commit/e803d150/tridactylrc#L76
 [ex cache show]: https://git.disroot.org/gholk/dot-file/src/commit/e803d150/tridactylrc#L326
 
+## switch between tabopen and open
+Easy tricks to switch between tabopen and open
+is to create following alias
+
+```
+alias topen tabopen
+alias otabopen open
+alias o open
+alias to tabopen
+```
+
+Then if one's excmd line has `open some.url`,
+hit `<A-a>` `t` and it become `topen some.url`,
+which is an alias of tabopen,
+and so do the `otabopen`.
+
+(if you have `bind --mode=ex <A-a> text.beginning_of_line`)
+
+## expand searchurls
+The command [jsurl-expand] is useful to expand a searchurls or jsurls.
+I have aliases `xopen` `xtabopen` `xt` for it,
+so prefixing the command `open` `tabopen` `t` with `x`,
+make it show the expanded url in command line instead of open it directly.
+
+```
+# set searchurls.github https://github.com/search?utf8=✓&q=
+xtabopen github tridactyl
+# -> tabopen https://github.com/search?utf8=✓&q=tridactyl
+```
+
+Though the command name is `jsurl-expand`,
+it does expand searchurls too.
+
+[jsurl-expand]: https://git.disroot.org/gholk/dot-file/src/commit/8f299278260f43dea559719e30976dc0d9c15399/tridactylrc#L506
+
 ## minor mode
 something like minor mode:
 
