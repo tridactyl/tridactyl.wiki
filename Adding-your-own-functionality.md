@@ -3,7 +3,7 @@ Adding a feature by writing a custom command
 ### Close all tabs based on a keyword in its URL
 
 > [!NOTE]
-> There was an [open issue](https://github.com/tridactyl/tridactyl/issues/4777#event-28382506755) about this and it is [implemented](https://github.com/tridactyl/tridactyl/commit/18f9a2c9b86b7efe0b4b94d86ec7942caf510142) now. You can use `:tabclose --match` instead. 
+> There was an [issue](https://github.com/tridactyl/tridactyl/issues/4777#event-28382506755) about this and it is [implemented](https://github.com/tridactyl/tridactyl/commit/18f9a2c9b86b7efe0b4b94d86ec7942caf510142) now. You can use `:tabclose --match` instead. 
 
 `
 :command tabcloseallbykeyword jsb -p browser.tabs.query({}).then(tabs => tabs.forEach( t => { if(t.url.includes(JS_ARG)) browser.tabs.remove(t.id) }))
